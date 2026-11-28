@@ -1,5 +1,5 @@
 ui <- dashboardPage(
-  skin = "blue",
+  skin = "red",
   dashboardHeader(title = "DIG Trial Explorer"),
   
   # PART 1: Sidebar menu buttons
