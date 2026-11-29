@@ -1,4 +1,4 @@
 # DIG-Trial-Shiny-App
 for assignment 5
-eveything works for now
-hello bro thanks for everything
+Kanav Manoj Bhagwandas - 26258639
+Sravan Babu Madala - 26250376
