@@ -44,7 +44,7 @@ dig_df <- dig_raw %>%
     DWHF_Month = round(DWHFDAYS / 30)
   )
 
-cont_vars <- c(
+cont_vari <- c(
   "Age (years)" = "AGE",
   "Ejection Fraction (%)" = "EJF_PER",
   "Body Mass Index (BMI)" = "BMI",
@@ -58,7 +58,7 @@ cont_vars <- c(
   "Follow-up Time (Months)" = "Month"
 )
 
-cat_vars <- c(
+cat_vari <- c(
   "NYHA Functional Class" = "FUNCTCLS",
   "History of Hypertension" = "HYPERTEN",
   "History of Diabetes" = "DIABETES",
