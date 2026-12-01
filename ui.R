@@ -47,7 +47,7 @@ ui <- dashboardPage(
             ),
             hr(),
             p(strong("Clinical Trade-Off:"),
-              "Overall mortality was nearly identical between arms (35.1% Placebo vs. 34.8% Digoxin), but Digoxin reduced Worsening Heart Failure hospitalizations (26.8% vs. 34.7%) with a small rise in Digoxin toxicity (2.0% vs. 0.9%).")
+              "Overall mortality was nearly identical between the 2 groups (35.1% Placebo vs. 34.8% Digoxin), but Digoxin reduced WHF hospitalizations (26.8% vs. 34.7%) with a small rise in Digoxin toxicity (2.0% vs. 0.9%).")
           )
         ),
         fluidRow(
