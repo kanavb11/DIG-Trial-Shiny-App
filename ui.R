@@ -2,7 +2,6 @@ ui <- dashboardPage(
   skin = "red",
   dashboardHeader(title = "DIG Trial Explorer"),
   
-  # PART 1: Sidebar menu buttons
   dashboardSidebar(
     sidebarMenu(
       menuItem("Overview", tabName = "overview", icon = icon("info-circle")),
@@ -13,15 +12,58 @@ ui <- dashboardPage(
     )
   ),
   
-  # PART 2: Tab page containers (each partner edits only their own tabItem)
   dashboardBody(
     tabItems(
-      
-      # --- TAB 1: OVERVIEW (Partner A) ---
+      #TAB 1: OVERVIEW 
       tabItem(
         tabName = "overview",
-        h2("Overview Tab - Coming Soon")
-      ),
+        fluidRow(
+          valueBoxOutput("box_total", width = 3),
+          valueBoxOutput("box_digoxin", width = 3),
+          valueBoxOutput("box_mortality", width = 3),
+          valueBoxOutput("box_followup", width = 3)
+        ),
+        fluidRow(
+          box(
+            title = "Hospitalization Breakdown: Placebo vs. Digoxin",
+            status = "primary", solidHeader = TRUE, collapsible = TRUE, width = 8,
+            plotOutput("hosp_breakdown_plot", height = "380px")
+          ),
+          box(
+            title = "Chart Controls & Key Takeaway",
+            status = "info", solidHeader = TRUE, collapsible = TRUE, width = 4,
+            radioButtons(
+              inputId = "hosp_metric",
+              label = "Display Metric:",
+              choices = c("Percentage of Patients (%)" = "pct",
+                          "Number of Patients (n)" = "count"),
+              selected = "pct"
+            ),
+            selectInput(
+              inputId = "hosp_nyha",
+              label = "NYHA Functional Class:",
+              choices = c("All Classes" = "All", "Class I", "Class II", "Class III", "Class IV"),
+              selected = "All"
+            ),
+            hr(),
+            p(strong("Clinical Trade-Off:"),
+              "Overall mortality was nearly identical between arms (35.1% Placebo vs. 34.8% Digoxin), but Digoxin reduced Worsening Heart Failure hospitalizations (26.8% vs. 34.7%) with a small rise in Digoxin toxicity (2.0% vs. 0.9%).")
+          )
+        ),
+        fluidRow(
+          box(
+            title = "About the DIG Trial",
+            status = "primary", solidHeader = TRUE, collapsible = TRUE, width = 12,
+            p("This dashboard explores clinical data from the DIG randomized clinical trial (6,800 heart failure patients comparing Digoxin against Placebo)."),
+            tags$ul(
+              tags$li(strong("Baseline Demographics:"), " Compare distributions of age, ejection fraction, BMI, blood pressure, and lab measurements by treatment arm."),
+              tags$li(strong("Survival Analysis:"), " Explore survival curves for mortality and the composite death/WHF endpoint."),
+              tags$li(strong("Variable Relationships:"), " Examine linear relationships and correlations between continuous clinical variables."),
+              tags$li(strong("Data Table:"), " Search and view cleaned patient records.")
+            )
+            )
+          )
+        ),
       
       # --- TAB 2: BASELINE DEMOGRAPHICS (Partner A) ---
       tabItem(
