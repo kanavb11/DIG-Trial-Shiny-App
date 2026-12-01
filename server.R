@@ -72,8 +72,53 @@
       theme_light()
   })
   
-  # --- TAB 2: BASELINE DEMOGRAPHICS (Partner A) ---
-   
+  #TAB 2: BASELINE DEMOGRAPHICS
+  
+  demo_filtered <- reactive({
+    df <- dig_df %>%
+      filter(SEX %in% input$demo_sex)
+    
+    if (input$demo_hyper != "All") {
+      df <- df %>% filter(HYPERTEN == input$demo_hyper)
+    }
+    
+    df$selected_var <- df[[input$demo_var]]
+    df %>% filter(!is.na(selected_var))
+  })
+  
+  output$demo_plot <- renderPlot({
+    df <- demo_filtered()
+    if (nrow(df) == 0) return(NULL)
+    
+    if (input$demo_plot_type == "hist") {
+      ggplot(df, aes(x = selected_var, fill = TRTMT)) +
+        geom_histogram(alpha = 0.5, position = "identity", bins = 30) +
+        scale_fill_manual(values = c("Placebo" = "blue", "Digoxin" = "red")) +
+        labs(x = input$demo_var, y = "Number of Patients", fill = "Treatment") +
+        theme_light()
+    } else {
+      ggplot(df, aes(x = TRTMT, y = selected_var, fill = TRTMT)) +
+        geom_boxplot(alpha = 0.7) +
+        scale_fill_manual(values = c("Placebo" = "blue", "Digoxin" = "red")) +
+        labs(x = "Treatment Group", y = input$demo_var, fill = "Treatment") +
+        theme_light()
+    }
+  })
+  
+  output$demo_summary <- renderTable({
+    df <- demo_filtered()
+    if (nrow(df) == 0) return(NULL)
+    
+    df %>%
+      group_by(TRTMT) %>%
+      summarise(
+        N = n(),
+        Mean = round(mean(selected_var), 2),
+        SD = round(sd(selected_var), 2),
+        Median = round(median(selected_var), 2)
+      )
+  }) 
+  
    #TAB 3: SURVIVAL ANALYSIS
 surv_filtered <- reactive({
     df <- dig_df %>%
