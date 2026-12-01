@@ -125,10 +125,50 @@ ui <- dashboardPage(
         )
       ),
       
-      # --- TAB 4: VARIABLE RELATIONSHIPS (Partner B) ---
+      #TAB 4: VARIABLE RELATIONSHIPS
       tabItem(
         tabName = "relationships",
-        h2("Variable Relationships - Coming Soon")
+        fluidRow(
+          box(
+            title = "Plot factors", status = "primary", solidHeader = TRUE, 
+            collapsible = TRUE, width = 3,
+            selectInput(
+              inputId = "rel_x",
+              label = "X-Axis Variable:",
+              choices = cont_vars,
+              selected = "DIABP"
+            ),
+            selectInput(
+              inputId = "rel_y",
+              label = "Y-Axis Variable:",
+              choices = cont_vars,
+              selected = "SYSBP"
+            ),
+            selectInput(
+              inputId = "rel_facet",
+              label = "Facet Wrap By:",
+              choices = c(cat_vars, "None" = "None"),
+              selected = "HYPERTEN"
+            ),
+            checkboxInput(
+              inputId = "rel_lm",
+              label = "Show Linear Regression Line",
+              value = TRUE
+            ),
+          ),
+          box(
+            title = "Linear Relationship plot",
+            status = "primary", solidHeader = TRUE, collapsible = TRUE, width = 9,
+            plotOutput("rel_plot", height = "440px")
+          )
+        ),
+        fluidRow(
+          box(
+            title = "Correlation table",
+            status = "info", solidHeader = TRUE, collapsible = TRUE, width = 12,
+            tableOutput("rel_corr_table")
+          )
+        )
       ),
       
       # --- TAB 5: DATA TABLE (Partner A) ---

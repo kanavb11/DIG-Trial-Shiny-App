@@ -132,8 +132,53 @@ surv_filtered <- reactive({
       )
   })
    
-  # --- TAB 4: VARIABLE RELATIONSHIPS (Partner B) ---
+  #TAB 4: VARIABLE RELATIONSHIPS
+  rel_filtered <- reactive({
+    df <- dig_df
+    df$x_var <- df[[input$rel_x]]
+    df$y_var <- df[[input$rel_y]]
+    
+    if (input$rel_facet != "None") {
+      df$facet_var <- df[[input$rel_facet]]
+    } else {
+      df$facet_var <- "All Patients"
+    }
+    
+    df %>% filter(!is.na(x_var) & !is.na(y_var) & !is.na(TRTMT) & !is.na(facet_var))
+  })
   
+  output$rel_plot <- renderPlot({
+    df <- rel_filtered()
+    if (nrow(df) == 0) return(NULL)
+    
+    p <- ggplot(df, aes(x = x_var, y = y_var, color = TRTMT)) +
+      geom_jitter(alpha = input$rel_alpha) +
+      scale_color_manual(values = c("Placebo" = "blue", "Digoxin" = "red")) +
+      labs(x = input$rel_x, y = input$rel_y, color = "Treatment") +
+      theme_light()
+    
+    if (input$rel_lm) {
+      p <- p + geom_smooth(method = "lm", se = FALSE)
+    }
+    
+    if (input$rel_facet != "None") {
+      p <- p + facet_wrap(~ facet_var)
+    }
+    
+    p
+  })
+  
+  output$rel_corr_table <- renderTable({
+    df <- rel_filtered()
+    if (nrow(df) < 3) return(NULL)
+    
+    df %>%
+      group_by(TRTMT, facet_var) %>%
+      summarise(
+        N = n(),
+        Correlation = round(cor(x_var, y_var), 3)
+      )
+  })
   # --- TAB 5: DATA TABLE (Partner A) ---
   
 }
