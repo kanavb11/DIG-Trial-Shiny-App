@@ -224,6 +224,10 @@ surv_filtered <- reactive({
         Correlation = round(cor(x_var, y_var), 3)
       )
   })
-  # --- TAB 5: DATA TABLE (Partner A) ---
+  #TAB 5: DATA TABLE
+  
+  output$raw_table <- renderDataTable({
+    dig_df %>% select(-DEATH_num, -DWHF_num)
+  }, options = list(scrollX = TRUE))
   
 }
