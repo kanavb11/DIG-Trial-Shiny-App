@@ -65,10 +65,50 @@ ui <- dashboardPage(
           )
         ),
       
-      # --- TAB 2: BASELINE DEMOGRAPHICS (Partner A) ---
+      #TAB 2: BASELINE DEMOGRAPHICS
       tabItem(
         tabName = "demographics",
-        h2("Baseline Demographics - Coming Soon")
+        fluidRow(
+          box(
+            title = "Controls", status = "primary", solidHeader = TRUE, collapsible = TRUE, width = 3,
+            selectInput(
+              inputId = "demo_var",
+              label = "Select Variable:",
+              choices = cont_vars,
+              selected = "AGE"
+            ),
+            radioButtons(
+              inputId = "demo_plot_type",
+              label = "Plot Type:",
+              choices = c("Histogram" = "hist", "Boxplot" = "box"),
+              selected = "hist"
+            ),
+            checkboxGroupInput(
+              inputId = "demo_sex",
+              label = "Filter by Sex:",
+              choices = c("Male", "Female"),
+              selected = c("Male", "Female")
+            ),
+            selectInput(
+              inputId = "demo_hyper",
+              label = "Hypertension Status:",
+              choices = c("All", "Yes", "No"),
+              selected = "All"
+            )
+          ),
+          box(
+            title = "Distribution by Treatment Group",
+            status = "primary", solidHeader = TRUE, collapsible = TRUE, width = 9,
+            plotOutput("demo_plot", height = "420px")
+          )
+        ),
+        fluidRow(
+          box(
+            title = "Summary Statistics",
+            status = "info", solidHeader = TRUE, collapsible = TRUE, width = 12,
+            tableOutput("demo_summary")
+          )
+        )
       ),
       
       #TAB 3: SURVIVAL ANALYSIS
