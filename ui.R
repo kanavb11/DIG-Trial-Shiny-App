@@ -211,12 +211,18 @@ ui <- dashboardPage(
         )
       ),
       
-      # --- TAB 5: DATA TABLE (Partner A) ---
+      #TAB 5: DATA TABLE
       tabItem(
         tabName = "datatable",
-        h2("Data Table - Coming Soon")
+        fluidRow(
+          box(
+            title = "Explore DIG Dataset",
+            status = "primary", solidHeader = TRUE, collapsible = TRUE, width = 
+              12,
+            dataTableOutput("raw_table")
+          )
+        )
       )
-      
     )
   )
 )
