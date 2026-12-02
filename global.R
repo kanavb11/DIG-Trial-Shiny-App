@@ -9,19 +9,16 @@ dig_raw <- read.csv("DIG.csv")
 
 dig_df <- dig_raw %>%
   select(
-    ID, TRTMT, AGE, SEX, RACE, BMI, EJF_PER, HEARTRTE,
-    SYSBP, DIABP, CREAT, KLEVEL, CHFDUR, FUNCTCLS,
-    HYPERTEN, DIABETES, PREVMI, ANGINA, ACEINHIB, DIURET,
-    CVD, WHF, DIG, HOSP, NHOSP, HOSPDAYS,
-    DEATH, DEATHDAY, DWHF, DWHFDAYS
-  ) %>%
+    ID, TRTMT, AGE, SEX, RACE, BMI, EJF_PER, HEARTRTE,SYSBP, DIABP, CREAT, KLEVEL, CHFDUR, 
+    FUNCTCLS,HYPERTEN, DIABETES, PREVMI, ANGINA, ACEINHIB, DIURET,CVD, WHF, DIG, HOSP, NHOSP, 
+    HOSPDAYS, DEATH, DEATHDAY, DWHF, DWHFDAYS) %>%
+  
   mutate(KLEVEL = ifelse(KLEVEL > 20, NA, KLEVEL),
     
     TRTMT    = factor(TRTMT, levels = c(0, 1), labels = c("Placebo", "Digoxin")),
     SEX      = factor(SEX, levels = c(1, 2), labels = c("Male", "Female")),
     RACE     = factor(RACE, levels = c(1, 2), labels = c("White", "Nonwhite")),
-    FUNCTCLS = factor(FUNCTCLS, levels = c(1, 2, 3, 4),
-                      labels = c("Class I", "Class II", "Class III", "Class IV")),
+    FUNCTCLS = factor(FUNCTCLS, levels = c(1, 2, 3, 4), labels = c("Class I", "Class II", "Class III", "Class IV")),
     HYPERTEN = factor(HYPERTEN, levels = c(0, 1), labels = c("No", "Yes")),
     DIABETES = factor(DIABETES, levels = c(0, 1), labels = c("No", "Yes")),
     PREVMI   = factor(PREVMI, levels = c(0, 1), labels = c("No", "Yes")),
