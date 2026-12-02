@@ -4,7 +4,6 @@ library(dplyr)
 library(tidyr)
 library(ggplot2)
 library(survival)
-library(DT)
 
 dig_raw <- read.csv("DIG.csv")
 
