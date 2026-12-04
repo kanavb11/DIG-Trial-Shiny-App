@@ -30,14 +30,14 @@ ui <- dashboardPage(
             plotOutput("hosp_breakdown_plot", height = "380px")
           ),
           box(
-            title = "Chart Controls & Key Takeaway",
+            title = "Controls & Summary",
             status = "info", solidHeader = TRUE, collapsible = TRUE, width = 4,
             radioButtons(
               inputId = "hosp_metric",
               label = "Display Metric:",
-              choices = c("Percentage of Patients (%)" = "pct",
+              choices = c("Percentage of Patients (%)" = "per",
                           "Number of Patients (n)" = "count"),
-              selected = "pct"
+              selected = "per"
             ),
             selectInput(
               inputId = "hosp_nyha",
@@ -54,12 +54,12 @@ ui <- dashboardPage(
           box(
             title = "About the DIG Trial",
             status = "primary", solidHeader = TRUE, collapsible = TRUE, width = 12,
-            p("This dashboard explores clinical data from the DIG randomized clinical trial (6,800 heart failure patients comparing Digoxin against Placebo)."),
+            p("This dashboard explores clinical data from the DIG randomized clinical trial (6,800 patients comparing Digoxin against Placebo)."),
             tags$ul(
-              tags$li(strong("Baseline Demographics:"), " Compare distributions of age, ejection fraction, BMI, blood pressure, and lab measurements by treatment arm."),
-              tags$li(strong("Survival Analysis:"), " Explore survival curves for mortality and the composite death/WHF endpoint."),
+              tags$li(strong("Baseline Demographics:"), " Compare distributions of age, ejection fraction, BMI, blood pressure by treatment arm."),
+              tags$li(strong("Survival Analysis:"), " Explore survival curves for mortality and the WHF endpoint."),
               tags$li(strong("Variable Relationships:"), " Examine linear relationships and correlations between continuous clinical variables."),
-              tags$li(strong("Data Table:"), " Search and view cleaned patient records.")
+              tags$li(strong("Data Table:"), " Search and view patient records.")
             )
             )
           )
@@ -74,7 +74,7 @@ ui <- dashboardPage(
             selectInput(
               inputId = "demo_var",
               label = "Select Variable:",
-              choices = cont_vars,
+              choices = cont_var,
               selected = "AGE"
             ),
             radioButtons(
@@ -175,19 +175,19 @@ ui <- dashboardPage(
             selectInput(
               inputId = "rel_x",
               label = "X-Axis Variable:",
-              choices = cont_vars,
+              choices = cont_var,
               selected = "DIABP"
             ),
             selectInput(
               inputId = "rel_y",
               label = "Y-Axis Variable:",
-              choices = cont_vars,
+              choices = cont_var,
               selected = "SYSBP"
             ),
             selectInput(
               inputId = "rel_facet",
               label = "Facet Wrap By:",
-              choices = c(cat_vars, "None" = "None"),
+              choices = c(cat_var, "None" = "None"),
               selected = "HYPERTEN"
             ),
             checkboxInput(

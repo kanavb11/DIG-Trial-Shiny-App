@@ -13,9 +13,9 @@
   
   output$box_digoxin <- renderValueBox({
     n_dig <- sum(dig_df$TRTMT == "Digoxin", na.rm = TRUE)
-    pct <- round(100 * n_dig / nrow(dig_df), 1)
+    per <- round(100 * n_dig / nrow(dig_df), 1)
     valueBox(
-      paste0(pct, "%"),
+      paste0(per, "%"),
       paste0("Digoxin Arm (n = ", n_dig, ")"),
       icon = icon("medkit"),
       color = "olive"
@@ -57,7 +57,7 @@
         Percent = mean(Status == "Yes", na.rm = TRUE) * 100
       )
     
-    if (input$hosp_metric == "pct") {
+    if (input$hosp_metric == "per") {
       hosp_summary$Value <- hosp_summary$Percent
       y_label <- "Patients Hospitalized (%)"
     } else {
@@ -160,7 +160,7 @@ surv_filtered <- reactive({
          ylab = "Survival Probability",
          main = "Survival Curve")
     
-    legend("bottomright", legend = labels, col = colors[1:length(labels)], lwd = 2)
+    legend("bottomright", legend = labels, col = colors, lwd = 2)
   })
   
   output$surv_table <- renderTable({
@@ -172,7 +172,7 @@ surv_filtered <- reactive({
       summarise(
         Patients = n(),
         Events = sum(Status == 1),
-        Event_Rate_Pct = round(mean(Status == 1) * 100, 1),
+        Event_Rate_Per = round(mean(Status == 1) * 100, 1),
         Median_Months = median(Time)
       )
   })
@@ -196,21 +196,21 @@ surv_filtered <- reactive({
     df <- rel_filtered()
     if (nrow(df) == 0) return(NULL)
     
-    p <- ggplot(df, aes(x = x_var, y = y_var, color = TRTMT)) +
+    plot <- ggplot(df, aes(x = x_var, y = y_var, color = TRTMT)) +
       geom_jitter(alpha = input$rel_alpha) +
       scale_color_manual(values = c("Placebo" = "blue", "Digoxin" = "red")) +
       labs(x = input$rel_x, y = input$rel_y, color = "Treatment") +
       theme_light()
     
     if (input$rel_lm) {
-      p <- p + geom_smooth(method = "lm", se = FALSE)
+      plot <- plot + geom_smooth(method = "lm", se = FALSE)
     }
     
     if (input$rel_facet != "None") {
-      p <- p + facet_wrap(~ facet_var)
+      plot <- plot + facet_wrap(~ facet_var)
     }
     
-    p
+    plot
   })
   
   output$rel_corr_table <- renderTable({

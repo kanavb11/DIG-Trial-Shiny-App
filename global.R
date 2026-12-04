@@ -40,13 +40,13 @@ dig_df <- dig_raw %>%
     DWHF_Month = round(DWHFDAYS / 30)
   )
 
-cont_vars <- c(
+cont_var <- c(
   "Age (years)" = "AGE",
   "Ejection Fraction (%)" = "EJF_PER",
   "Body Mass Index (BMI)" = "BMI",
   "Heart Rate (bpm)" = "HEARTRTE",
   "Systolic BP (mmHg)" = "SYSBP",
-  "Diastolic BP (mmHg)" = "DIABP",
+  "Diastolic BP (mmHg)" = "DIABP", 
   "Serum Creatinine (mg/dL)" = "CREAT",
   "Serum Potassium (mEq/L)" = "KLEVEL",
   "CHF Duration (Months)" = "CHFDUR",
@@ -54,7 +54,7 @@ cont_vars <- c(
   "Follow-up Time (Months)" = "Month"
 )
 
-cat_vars <- c(
+cat_var <- c(
   "NYHA Functional Class" = "FUNCTCLS",
   "History of Hypertension" = "HYPERTEN",
   "History of Diabetes" = "DIABETES",
